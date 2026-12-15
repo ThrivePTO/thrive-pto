@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadContent,validateContent} from '../scripts/model.mjs';
-import {renderBody,upcomingEvents,safeUrl,asset,eventDate} from '../public/assets/render.js';
+import {renderBody,upcomingEvents,safeUrl,asset,eventDate,eventIcon} from '../public/assets/render.js';
 import {volunteerMessage,calendarFile} from '../public/assets/actions.js';
 
 test('supplied membership options and exact contact/link details remain authoritative',async()=>{
@@ -44,7 +44,14 @@ test('event dates show time ranges and multi-day ranges',()=>{
   const dance=eventDate({start:'2027-02-06T14:00:00-06:00',end:'2027-02-06T16:00:00-06:00',allDay:false});
   assert.match(dance.time,/^2:00\sPM – 4:00\sPM CST$/);
   const month=eventDate({start:'2027-04-01T00:00:00Z',end:'2027-04-30T00:00:00Z',allDay:true});
-  assert.equal(month.full,'April 1 – April 30, 2027');assert.equal(month.time,'All day');
+  assert.equal(month.full,'April 1 – April 30, 2027');assert.equal(month.time,'');
   const single=eventDate({start:'2027-03-11T00:00:00Z',allDay:true});
   assert.equal(single.full,'Thursday, March 11, 2027');
+});
+
+test('events get a friendly icon from their name',()=>{
+  assert.equal(eventIcon({title:'Staff Pizza Cart'}),'🍕');
+  assert.equal(eventIcon({title:'The Polar Express and Photo Opportunity'}),'🚂');
+  assert.equal(eventIcon({title:'Something new'}),'⭐');
+  assert.equal(eventIcon({title:'Rodeo Day',emoji:'🐴'}),'🐴');
 });
