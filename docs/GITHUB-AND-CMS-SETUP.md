@@ -12,7 +12,7 @@ The public site can be deployed before the final domain is approved. Editor auth
 | A GitHub OAuth application | Completes secure editor sign-in |
 | Approved domain, when available | Replaces the temporary Pages address |
 
-GitHub account `macv0223` was connected during this build, but the repository search did not identify an existing Thrive project. No existing repository was modified. The package is ready to upload to a new or selected repository.
+The site now lives in the PTO-owned GitHub account `ThrivePTO` (repository `ThrivePTO/thrive-pto`) and is published at https://thrivepto.org/.
 
 ## 1. Upload the project
 
@@ -34,7 +34,7 @@ The workflows are included. They use Node.js 22 and do not need an npm installat
 
 | Variable | Example or rule |
 | --- | --- |
-| `CMS_ORIGIN` | The exact website origin, such as `https://macv0223.github.io`; omit `/REPOSITORY/` and trailing slash |
+| `CMS_ORIGIN` | The exact website origin, such as `https://thrivepto.org`; omit `/REPOSITORY/` and trailing slash |
 | `AUTH_ORIGIN` | The exact assigned Worker origin, such as `https://thrive-pto-auth.ACCOUNT.workers.dev` |
 | `REPOSITORY` | The exact `OWNER/REPOSITORY` name |
 | `ALLOWED_USERS` | Comma-separated GitHub usernames of approved editors and administrators |

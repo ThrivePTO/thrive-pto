@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {buildPages, readPublicSettings} from '../cms/oauth/build-pages.mjs';
 
-const configuration = '[vars]\nCMS_ORIGIN = "https://macv0223.github.io"\nAUTH_ORIGIN = "https://thrive-pto.pages.dev"\nREPOSITORY = "macv0223/thrive-pto"\nPRIVATE_REPOSITORY = "false"\n';
+const configuration = '[vars]\nCMS_ORIGIN = "https://thrivepto.org"\nAUTH_ORIGIN = "https://thrive-pto.pages.dev"\nREPOSITORY = "ThrivePTO/thrive-pto"\nPRIVATE_REPOSITORY = "false"\n';
 
 test('Pages settings reject callback paths and accidental secrets in build output', () => {
   assert.throws(() => readPublicSettings(configuration.replace('https://thrive-pto.pages.dev', 'https://thrive-pto.pages.dev/callback')), /exact HTTPS origin/);

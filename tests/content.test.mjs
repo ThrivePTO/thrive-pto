@@ -10,7 +10,7 @@ test('supplied membership options and exact contact/link details remain authorit
   assert.equal(data.settings.membershipUrl,'https://tcfs.futurefund.com/store/campaigns/74548-pto-membership-2026-2027');
   assert.equal(data.settings.storeUrl,'https://tcfs.futurefund.com/store');
   assert.match(data.membership.familyBody,/two voting members/);assert.match(data.membership.individualBody,/one voting member/);
-  assert.equal(data.events.length,0);assert.equal(data.news.length,0);
+  for(const e of data.events)assert.ok(e.title&&Number.isFinite(Date.parse(e.start)));assert.equal(data.news.length,0);
 });
 test('CMS edits update actual rendered pages and escape untrusted text',async()=>{
   const data=await loadContent();data.home.title='<script>alert("x")</script>';data.settings.email='new@example.org';
@@ -38,4 +38,13 @@ test('calendar export respects time offsets, all-day end dates, Unicode folding,
 test('invalid content blocks publication',async()=>{
   const data=await loadContent();data.events=[{id:'invalid',title:'Bad end',start:'2026-12-02',end:'2026-12-01'}];
   assert.throws(()=>validateContent(data),/end must not be before start/);
+});
+
+test('event dates show time ranges and multi-day ranges',()=>{
+  const dance=eventDate({start:'2027-02-06T14:00:00-06:00',end:'2027-02-06T16:00:00-06:00',allDay:false});
+  assert.match(dance.time,/^2:00\sPM – 4:00\sPM CST$/);
+  const month=eventDate({start:'2027-04-01T00:00:00Z',end:'2027-04-30T00:00:00Z',allDay:true});
+  assert.equal(month.full,'April 1 – April 30, 2027');assert.equal(month.time,'All day');
+  const single=eventDate({start:'2027-03-11T00:00:00Z',allDay:true});
+  assert.equal(single.full,'Thursday, March 11, 2027');
 });

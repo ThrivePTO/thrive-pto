@@ -4,9 +4,9 @@ compatibility_date = "2026-10-12"
 workers_dev = true
 
 [vars]
-CMS_ORIGIN = "https://macv0223.github.io"
+CMS_ORIGIN = "https://thrivepto.org"
 AUTH_ORIGIN = "https://thrive-pto.pages.dev"
-REPOSITORY = "macv0223/thrive-pto"
+REPOSITORY = "ThrivePTO/thrive-pto"
 PRIVATE_REPOSITORY = "false"
 
 # Add ALLOWED_ADMIN_EMAILS as a secret, with the two approved administrator emails.

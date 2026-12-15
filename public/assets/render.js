@@ -60,11 +60,16 @@ export function eventDate(e) {
   if (!Number.isFinite(date.getTime())) return {day:'',month:'',full:'',time:''};
   const timeZone = e.allDay ? 'UTC' : 'America/Chicago';
   const fmt = options => new Intl.DateTimeFormat('en-US', {timeZone,...options}).format(date);
-  return {
-    day: fmt({day:'2-digit'}), month: fmt({month:'short'}),
-    full: fmt({weekday:'long',month:'long',day:'numeric',year:'numeric'}),
-    time: e.allDay ? 'All day' : fmt({hour:'numeric',minute:'2-digit',timeZoneName:'short'})
-  };
+  let full = fmt({weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  let time = e.allDay ? 'All day' : fmt({hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  const end = e.end ? new Date(e.end) : null;
+  if (end && Number.isFinite(end.getTime()) && end > date) {
+    const efmt = options => new Intl.DateTimeFormat('en-US', {timeZone,...options}).format(end);
+    const sameDay = fmt({year:'numeric',month:'2-digit',day:'2-digit'}) === efmt({year:'numeric',month:'2-digit',day:'2-digit'});
+    if (sameDay && !e.allDay) time = fmt({hour:'numeric',minute:'2-digit'}) + ' – ' + efmt({hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+    else if (!sameDay) full = fmt({month:'long',day:'numeric'}) + ' – ' + efmt({month:'long',day:'numeric',year:'numeric'});
+  }
+  return { day: fmt({day:'2-digit'}), month: fmt({month:'short'}), full, time };
 }
 
 function eventCard(e, base) {
