@@ -1,0 +1,15 @@
+name = "thrive-pto-auth"
+main = "worker.mjs"
+compatibility_date = "2026-10-12"
+workers_dev = true
+
+[vars]
+CMS_ORIGIN = "https://thrivepto.org"
+AUTH_ORIGIN = "https://thrive-pto.pages.dev"
+REPOSITORY = "ThrivePTO/thrive-pto"
+PRIVATE_REPOSITORY = "false"
+
+# Add ALLOWED_ADMIN_EMAILS as a secret, with the two approved administrator emails.
+# Add GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET and SESSION_SECRET as Worker secrets.
+# Empty ALLOWED_USERS leaves access restricted to verified administrator emails.
+# Never paste secret values into this file or the public repository.
