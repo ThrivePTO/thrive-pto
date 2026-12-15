@@ -55,13 +55,29 @@ export function upcomingEvents(events = [], now = new Date()) {
   }).sort((a,b) => Date.parse(a.start)-Date.parse(b.start));
 }
 
+const EVENT_ICONS = [
+  [/polar express|train/i,'🚂'],[/pizza/i,'🍕'],[/sweetheart|valentine|dance/i,'💕'],[/rodeo|western|cowboy/i,'🤠'],
+  [/autism/i,'♾️'],[/meeting/i,'📋'],[/photo|picture/i,'📸'],[/book|read/i,'📚'],[/donut|doughnut|breakfast/i,'🍩'],
+  [/coffee/i,'☕'],[/ice cream/i,'🍦'],[/cookie|bake sale/i,'🍪'],[/halloween|trunk or treat|pumpkin/i,'🎃'],
+  [/christmas|holiday|winter|santa/i,'🎄'],[/thanksgiving|turkey/i,'🦃'],[/easter|egg hunt/i,'🐣'],[/field day|sports|race/i,'🏅'],
+  [/science|stem/i,'🔬'],[/music|concert|choir|band/i,'🎵'],[/art/i,'🎨'],[/movie|film/i,'🎬'],[/carnival|fair|festival/i,'🎡'],
+  [/graduat|promotion/i,'🎓'],[/teacher|staff|appreciation/i,'🍎'],[/spirit night|restaurant|dinner/i,'🍽️'],
+  [/fundrais|donat/i,'💙'],[/volunteer/i,'🙌'],[/birthday|party|celebrat/i,'🎉'],[/garden|plant/i,'🌱']
+];
+export function eventIcon(e = {}) {
+  if (e.emoji) return String(e.emoji);
+  const text = [e.title, e.category].join(' ');
+  for (const [re, icon] of EVENT_ICONS) if (re.test(text)) return icon;
+  return '⭐';
+}
+
 export function eventDate(e) {
   const date = new Date(e.start);
   if (!Number.isFinite(date.getTime())) return {day:'',month:'',full:'',time:''};
   const timeZone = e.allDay ? 'UTC' : 'America/Chicago';
   const fmt = options => new Intl.DateTimeFormat('en-US', {timeZone,...options}).format(date);
   let full = fmt({weekday:'long',month:'long',day:'numeric',year:'numeric'});
-  let time = e.allDay ? 'All day' : fmt({hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+  let time = e.allDay ? '' : fmt({hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   const end = e.end ? new Date(e.end) : null;
   if (end && Number.isFinite(end.getTime()) && end > date) {
     const efmt = options => new Intl.DateTimeFormat('en-US', {timeZone,...options}).format(end);
@@ -75,9 +91,9 @@ export function eventDate(e) {
 function eventCard(e, base) {
   const d = eventDate(e);
   return `<article class="event-card" data-event data-category="${esc(e.category || 'PTO event')}" data-search="${esc([e.title,e.description,e.location].join(' ').toLowerCase())}">
-    <div class="date-tile" aria-hidden="true"><span>${esc(d.month)}</span><strong>${esc(d.day)}</strong></div>
+    <div class="date-tile" aria-hidden="true"><span>${esc(d.month)}</span><strong>${esc(d.day)}</strong><span class="event-emoji">${esc(eventIcon(e))}</span></div>
     <div class="event-details"><span class="eyebrow">${esc(e.category || 'PTO event')}</span><h3>${esc(e.title)}</h3>
-      <p class="event-meta">${icon('calendar')}<time datetime="${esc(e.start)}">${esc(d.full)} · ${esc(d.time)}</time></p>
+      <p class="event-meta">${icon('calendar')}<time datetime="${esc(e.start)}">${esc(d.full)}${d.time ? ' · '+esc(d.time) : ''}</time></p>
       ${e.location ? `<p class="event-meta">${icon('pin')}${esc(e.location)}</p>` : ''}
       ${paras(e.description)}
       <div class="event-actions">${safeUrl(e.link) ? link(e.linkLabel || 'Event details',safeUrl(e.link),'text-link',true) : ''}<button class="text-link calendar-download" data-event-id="${esc(e.id)}">Add to calendar ${icon('download')}</button></div>
